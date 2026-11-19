@@ -1,0 +1,47 @@
+{
+  "name": "@shadestack/plugin-nl",
+  "version": "0.1.0",
+  "versioning": "own",
+  "private": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://docs.shadehq.dev",
+  "bugs": {
+    "url": "https://github.com/shadehq-dev/shade-plugin-nl/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shadehq-dev/shade-plugin-nl.git"
+  },
+  "description": "Dutch services: a SHADE plugin (PDOK address lookup and KvK company lookup, each opt-in), with the contract of its calls for the plugins that require it (`./shared`).",
+  "exports": {
+    ".": "./plugin.ts",
+    "./shared": "./shared/index.ts",
+    "./testing": "./testing/index.ts"
+  },
+  "files": [
+    "plugin.ts",
+    "admin/",
+    "locales/",
+    "server/",
+    "shared/",
+    "testing/"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "package": "shade-plugin build --out dist"
+  },
+  "dependencies": {
+    "@shadestack/plugin-sdk": "workspace:^",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

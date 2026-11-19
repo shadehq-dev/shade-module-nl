@@ -1,0 +1,9 @@
+{
+  "errors": {
+    "unavailable": "Opzoeken lukt nu niet. Vul de gegevens zelf in.",
+    "limit": "Het opzoeken van bedrijven is voor vandaag op. Vul het bedrijf zelf in.",
+    "addressDisabled": "Adres opzoeken staat uit. Vul het adres zelf in.",
+    "companyDisabled": "Bedrijf opzoeken staat uit. Vul het bedrijf zelf in.",
+    "kvkKeyRejected": "Bedrijf opzoeken is niet goed ingesteld. Vul het bedrijf zelf in."
+  }
+}
