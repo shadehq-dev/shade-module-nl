@@ -2,6 +2,7 @@ import { definePlugin } from '@shadestack/plugin-sdk/server'
 import { SECRET_SETTINGS, SETTINGS_FIELDS } from './shared/settings.ts'
 import { provides } from './server/calls.ts'
 import { routes } from './server/routes.ts'
+import { STARTERS } from './server/starters.ts'
 
 export * from './shared/index.ts'
 
@@ -31,6 +32,9 @@ export default definePlugin({
   server: { routes },
 
   provides,
+
+  // The Dutch address and company lookup blocks for the website editor, only while the website plugin is installed and on.
+  contributes: { website: { starters: STARTERS } },
 
   admin: {
     locales: 'admin/locales'

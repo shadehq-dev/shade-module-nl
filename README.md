@@ -42,6 +42,16 @@ const address = await lookupAddressInBrowser(postcodeInput.value, numberInput.va
 if (address) { streetInput.value = address.street; townInput.value = address.town }
 ```
 
+## Starter components
+
+While the website plugin is installed, the plugin gives its editor two starters (`server/starters.ts`): **Dutch address
+lookup** (postcode and house number, `GET /address` when either changes) and **Dutch company lookup** (a name or KvK
+number, `POST /company/search`, a list to pick from). A page tree that names a route of a plugin that is not installed
+is refused, so the shop's cart cannot call these routes itself; the blocks and the cart share six text states instead,
+`addrStreet`, `addrNumber`, `addrPostcode`, `addrTown`, `bizName` and `bizKvk`, each `kept: 'session'` (the browser's
+session storage: personal, gone when the browser closes). A block fills them in, the cart's fields show and change
+them, and the cart clears them when the order is placed. A form of your own can bind its fields to the same names.
+
 ## For plugins that require it
 
 A plugin that `requires: { nl: '^0.1.0' }` imports the contract from `@shadestack/plugin-nl/shared` (never this
