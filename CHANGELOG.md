@@ -12,3 +12,5 @@ Not released yet.
   off until an admin switches it on, as public routes (`/api/v1/account/nl/*`), calls for the plugins that require it
   (`NL_CALLS` in `./shared`) and `lookupAddressInBrowser` for a page's script. The KvK key is a secret setting, with a
   daily limit on its queries.
+- The starter components **Dutch address lookup** and **Dutch company lookup** for the website editor (batch NL1b), sharing
+  session-kept states with the shop's cart. Needs SHADE's `kept: 'session'` state.
