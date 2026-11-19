@@ -10,6 +10,8 @@ describe('nl manifest', () => {
   it('passes the loader checks: only PDOK and KvK over https, the KvK key a secret, nothing required', () => {
     expect(() => validatePlugin(nl)).not.toThrow()
     expect(nl.capabilities?.network).toEqual({ hosts: ['api.pdok.nl', 'api.kvk.nl'] })
+    // The company lookup's routes are for signed-in accounts: the manifest declares the (optional) accounts capability.
+    expect(nl.capabilities?.accounts).toEqual({ need: 'optional' })
     expect(nl.settings?.secrets).toEqual(['kvkApiKey'])
     expect(nl.requires).toBeUndefined()
     // Both lookups are off until an admin switches them on.
