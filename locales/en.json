@@ -1,0 +1,9 @@
+{
+  "errors": {
+    "unavailable": "The lookup is not available just now. Fill in the details yourself.",
+    "limit": "The company lookup is used up for today. Fill in the company yourself.",
+    "addressDisabled": "The address lookup is switched off. Fill in the address yourself.",
+    "companyDisabled": "The company lookup is switched off. Fill in the company yourself.",
+    "kvkKeyRejected": "The company lookup is not set up correctly. Fill in the company yourself."
+  }
+}
