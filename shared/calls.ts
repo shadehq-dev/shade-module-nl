@@ -6,7 +6,7 @@ import { Address, Company, HouseNumber, KvkNumber, NlStatus, Postcode } from './
 const Language = z.string().max(10).optional()
 
 /*
- * The calls this plugin offers the plugins that require it (SHADE decision 0053 point 3): a calling plugin imports this
+ * The calls this plugin offers the plugins that require it (SHADE decision 0012 point 25): a calling plugin imports this
  * contract from `@shadestack/plugin-nl/shared` and calls `callPlugin(ctx, 'nl', NL_CALLS, name, input)`. A call to a
  * service that is switched off is a CONFLICT (`nl.errors.disabled`); ask `status` first. Pages in a browser use the
  * plugin's public routes instead (see the README).
