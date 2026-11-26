@@ -1,6 +1,6 @@
 # @shadestack/plugin-nl
 
-The Dutch services plugin's package has a version line of its own (SHADE decision 0009 point 7): a release says which
+The Dutch services plugin's package has a version line of its own (SHADE decision 0012 point 7): a release says which
 SHADE versions it supports (its peer range on `@shadestack/plugin-sdk`, and the plugin's `shade` range) and what changed
 for the plugins that call it (`./shared`).
 

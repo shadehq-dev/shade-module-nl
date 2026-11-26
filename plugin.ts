@@ -19,7 +19,7 @@ export default definePlugin({
   shade: '^0.1.0',
   description: 'Dutch address lookup (PDOK) and company lookup (KvK), each switched on separately.',
 
-  // What it may do (SHADE decision 0008): its own routes, its cache, and these two hosts over https. The company lookup
+  // What it may do (SHADE decision 0011): its own routes, its cache, and these two hosts over https. The company lookup
   // answers signed-in accounts only (`auth: 'account'`), so it needs the optional accounts capability; the address
   // lookup is public and works without it.
   capabilities: {

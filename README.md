@@ -55,7 +55,7 @@ them, and the cart clears them when the order is placed. A form of your own can 
 ## For plugins that require it
 
 A plugin that `requires: { nl: '^0.1.0' }` imports the contract from `@shadestack/plugin-nl/shared` (never this
-plugin's server code; SHADE decision 0053 point 1) and calls it:
+plugin's server code; SHADE decision 0012 point 23) and calls it:
 
 ```ts
 import { callPlugin } from '@shadestack/plugin-sdk/server'
