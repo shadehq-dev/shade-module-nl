@@ -1,16 +1,16 @@
 import { fileURLToPath } from 'node:url'
-import { loadPlugins } from '@shadestack/plugin-sdk/testing'
-import { checkComponent } from '@shadestack/plugin-website/sdk/testing'
+import { loadModules } from '@shadestack/module-sdk/testing'
+import { checkComponent } from '@shadestack/module-website/sdk/testing'
 import { beforeAll, describe, expect, it } from 'vitest'
-import plugin from '../../plugin.ts'
+import plugin from '../../module.ts'
 import { ADDRESS_STATES, COMPANY_STATES, STARTERS } from '../../server/starters.ts'
 
 // Each starter is a component the website editor takes as it is: checked here, not first when an admin adds it. The
-// routes they call (`/address`, `/company/search`) come from this plugin's own manifest.
+// routes they call (`/address`, `/company/search`) come from this module's own manifest.
 describe('the starter components', () => {
   beforeAll(async () => {
     // No database: the registry is all the check reads.
-    await loadPlugins([plugin], { db: undefined as never, migrate: false, pluginDirs: { [plugin.name]: fileURLToPath(new URL('../..', import.meta.url)) } })
+    await loadModules([plugin], { db: undefined as never, migrate: false, moduleDirs: { [plugin.name]: fileURLToPath(new URL('../..', import.meta.url)) } })
   })
 
   for (const starter of STARTERS) {

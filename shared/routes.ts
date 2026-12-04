@@ -2,7 +2,7 @@ import * as z from 'zod'
 import { Company, HouseNumber, KvkNumber, NlStatus, Postcode } from './nl.ts'
 
 /*
- * What the plugin's public routes take and answer (`/api/v1/account/nl/*`), for a page's script and for the tests. An
+ * What the module's public routes take and answer (`/api/v1/account/nl/*`), for a page's script and for the tests. An
  * answer says `enabled: false` while an admin has the lookup off, so a page shows nothing extra and never an error.
  */
 

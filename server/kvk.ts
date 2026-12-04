@@ -2,7 +2,7 @@ import type { Company } from '../shared/nl.ts'
 import type { OutboundFetch } from './pdok.ts'
 
 /*
- * KvK's Handelsregister APIs (https://developers.kvk.nl) over the plugin's own `fetch`, with the operator's own API
+ * KvK's Handelsregister APIs (https://developers.kvk.nl) over the module's own `fetch`, with the operator's own API
  * key in the `apikey` header. KvK charges the operator for some queries, so only what is needed is asked: the search
  * (Zoeken v2, which carries the address of each result) answers both a name and a number; the basic profile
  * (Basisprofiel v1) is asked only for a number whose search result has no Dutch address. The key is never put in an

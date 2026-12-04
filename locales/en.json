@@ -13,7 +13,7 @@
     },
     "address": {
       "label": "Dutch address lookup",
-      "description": "A postcode and house number fill in the street and town of a form on the same page, such as the shop's cart. Needs the address lookup switched on in the Dutch services plugin.",
+      "description": "A postcode and house number fill in the street and town of a form on the same page, such as the shop's cart. Needs the address lookup switched on in the Dutch services module.",
       "postcode": "Postcode",
       "houseNumber": "House number",
       "sending": "Looking up…",
@@ -28,7 +28,7 @@
     },
     "company": {
       "label": "Dutch company lookup",
-      "description": "A company's name or KvK number fills in its name, KvK number and address in a form on the same page, such as the shop's cart. For signed-in customers; needs the company lookup switched on in the Dutch services plugin.",
+      "description": "A company's name or KvK number fills in its name, KvK number and address in a form on the same page, such as the shop's cart. For signed-in customers; needs the company lookup switched on in the Dutch services module.",
       "query": "Company name or KvK number",
       "sending": "Looking up…",
       "refused": "Looking up needs you to be signed in. Fill in the company yourself.",

@@ -1,7 +1,7 @@
-import type { FieldDescriptor, InferSettings } from '@shadestack/plugin-sdk/shared'
+import type { FieldDescriptor, InferSettings } from '@shadestack/module-sdk/shared'
 
 /**
- * The plugin's settings (the Plugins page's form). Both services are off until an admin switches them on: PDOK's
+ * The module's settings (the Modules page's form). Both services are off until an admin switches them on: PDOK's
  * address lookup needs no key; the KvK company lookup needs the operator's own KvK API key (a secret: sealed in the
  * database and never shown again) and has a daily limit, because KvK charges the operator for every query.
  */

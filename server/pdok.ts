@@ -1,7 +1,7 @@
 import type { Address } from '../shared/nl.ts'
 
 /*
- * PDOK's Locatieserver (https://api.pdok.nl, free, no key) over the plugin's own `fetch` (`pluginFetch`: https to the
+ * PDOK's Locatieserver (https://api.pdok.nl, free, no key) over the module's own `fetch` (`moduleFetch`: https to the
  * declared host only, with SHADE's breaker): the street and town of a postcode and house number. Only the fields
  * asked for are read; nothing of the visitor's goes out but a postcode and a house number.
  */
