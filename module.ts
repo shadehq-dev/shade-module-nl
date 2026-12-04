@@ -16,7 +16,7 @@ export * from './shared/index.ts'
 export default defineModule({
   name: 'nl',
   version: '0.1.0',
-  shade: '^0.1.0',
+  shade: '^0.1.0-next.0',
   description: 'Dutch address lookup (PDOK) and company lookup (KvK), each switched on separately.',
 
   // What it may do (SHADE decision 0011): its own routes, its cache, and these two hosts over https. The company lookup
