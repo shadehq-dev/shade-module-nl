@@ -1,4 +1,4 @@
-import type { PluginCallContract } from '@shadestack/plugin-sdk/shared'
+import type { ModuleCallContract } from '@shadestack/module-sdk/shared'
 import * as z from 'zod'
 import { Address, Company, HouseNumber, KvkNumber, NlStatus, Postcode } from './nl.ts'
 
@@ -6,10 +6,10 @@ import { Address, Company, HouseNumber, KvkNumber, NlStatus, Postcode } from './
 const Language = z.string().max(10).optional()
 
 /*
- * The calls this plugin offers the plugins that require it (SHADE decision 0012 point 25): a calling plugin imports this
- * contract from `@shadestack/plugin-nl/shared` and calls `callPlugin(ctx, 'nl', NL_CALLS, name, input)`. A call to a
+ * The calls this module offers the modules that require it (SHADE decision 0012 point 25): a calling module imports this
+ * contract from `@shadestack/module-nl/shared` and calls `callModule(ctx, 'nl', NL_CALLS, name, input)`. A call to a
  * service that is switched off is a CONFLICT (`nl.errors.disabled`); ask `status` first. Pages in a browser use the
- * plugin's public routes instead (see the README).
+ * module's public routes instead (see the README).
  */
 export const NL_CALLS = {
   status: {
@@ -32,4 +32,4 @@ export const NL_CALLS = {
     input: z.object({ kvkNumber: KvkNumber, language: Language }),
     answer: Company.nullable()
   }
-} satisfies PluginCallContract
+} satisfies ModuleCallContract

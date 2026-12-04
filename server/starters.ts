@@ -1,13 +1,13 @@
-import type { TreeNode } from '@shadestack/plugin-website/sdk'
-import { asFlag, binary, bound, each, el, introHead, kw, labelledField, lit, literal, num, on, outcomes, path, px, rem, routeCall, show, sides, stack, style, t, themeButton, themeControl, themeIntroStyles, v, when, words } from '@shadestack/plugin-website/sdk'
+import type { TreeNode } from '@shadestack/module-website/sdk'
+import { asFlag, binary, bound, each, el, introHead, kw, labelledField, lit, literal, num, on, outcomes, path, px, rem, routeCall, show, sides, stack, style, t, themeButton, themeControl, themeIntroStyles, v, when, words } from '@shadestack/module-website/sdk'
 
 /*
- * The plugin's starter components for the website editor (batch NL1b): the Dutch address lookup and the Dutch company
- * lookup, offered only while the website plugin is installed and on. A page's block reaches the other islands of the
+ * The module's starter components for the website editor (batch NL1b): the Dutch address lookup and the Dutch company
+ * lookup, offered only while the website module is installed and on. A page's block reaches the other islands of the
  * page through kept state (SHADE's `kept: 'session'`: the browser's session storage, gone when it closes, because a
  * typed address is personal): the block fills in the states, a form that shows them (the shop's cart) fills in its
  * fields. The names are shared with the shop's cart (`SHARED_STATES` in its starters), so a page needs no more than
- * the block and the form. Where a lookup is switched off, the plugin is installed without the website plugin, or a
+ * the block and the form. Where a lookup is switched off, the module is installed without the website module, or a
  * call fails, the block shows nothing more than a short line and the visitor types the details.
  */
 

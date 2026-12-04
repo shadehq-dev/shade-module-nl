@@ -1,4 +1,4 @@
-import { definePlugin } from '@shadestack/plugin-sdk/server'
+import { defineModule } from '@shadestack/module-sdk/server'
 import { SECRET_SETTINGS, SETTINGS_FIELDS } from './shared/settings.ts'
 import { provides } from './server/calls.ts'
 import { routes } from './server/routes.ts'
@@ -10,10 +10,10 @@ export * from './shared/index.ts'
  * Dutch services (SHADE plan batch NL1): two lookups that save visitors typing, each opt-in and off until an admin
  * switches it on. PDOK's address lookup (postcode and house number give street and town; free, no key) and KvK's
  * company lookup (name or number give the company's name and address; the operator's own KvK API key). Pages reach
- * them through public routes (`/api/v1/account/nl/*`) and degrade silently when they are off; a plugin that requires
+ * them through public routes (`/api/v1/account/nl/*`) and degrade silently when they are off; a module that requires
  * this one calls them (`provides`).
  */
-export default definePlugin({
+export default defineModule({
   name: 'nl',
   version: '0.1.0',
   shade: '^0.1.0',
@@ -29,14 +29,14 @@ export default definePlugin({
     network: { hosts: ['api.pdok.nl', 'api.kvk.nl'] }
   },
 
-  // The KvK key is a secret; nothing is required, so the plugin switches on and both lookups stay off until chosen.
+  // The KvK key is a secret; nothing is required, so the module switches on and both lookups stay off until chosen.
   settings: { fields: SETTINGS_FIELDS, secrets: [...SECRET_SETTINGS] },
 
   server: { routes },
 
   provides,
 
-  // The Dutch address and company lookup blocks for the website editor, only while the website plugin is installed and on.
+  // The Dutch address and company lookup blocks for the website editor, only while the website module is installed and on.
   contributes: { website: { starters: STARTERS } },
 
   admin: {

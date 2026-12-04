@@ -3,7 +3,7 @@ import { normalisePostcode } from './nl.ts'
 
 /*
  * For a site's own script (a checkout or a form that fills in the street and town): asks the public route and gives
- * the answer, or null for anything short of a found address: lookup switched off, plugin not installed (404), PDOK not
+ * the answer, or null for anything short of a found address: lookup switched off, module not installed (404), PDOK not
  * answering, nothing found, a postcode still being typed. A page never shows an error for this: the visitor types.
  */
 

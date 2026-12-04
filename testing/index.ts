@@ -1,11 +1,11 @@
-import { stubPluginNetwork, type OutboundRequest } from '@shadestack/plugin-sdk/testing'
+import { stubModuleNetwork, type OutboundRequest } from '@shadestack/module-sdk/testing'
 
 /*
- * Stand-ins for PDOK and KvK in a plugin's tests (`@shadestack/plugin-nl/testing`): the plugin's calls to api.pdok.nl
- * and api.kvk.nl reach these instead (`stubPluginNetwork`), nothing leaves the machine. For tests only.
+ * Stand-ins for PDOK and KvK in a module's tests (`@shadestack/module-nl/testing`): the module's calls to api.pdok.nl
+ * and api.kvk.nl reach these instead (`stubModuleNetwork`), nothing leaves the machine. For tests only.
  */
 
-/** A test key for the plugin's settings. */
+/** A test key for the module's settings. */
 export const TEST_KVK_KEY = 'kvk-test-key'
 
 const json = (status: number, value: unknown) => new Response(JSON.stringify(value), { status, headers: { 'content-type': 'application/json' } })
@@ -66,6 +66,6 @@ export function fakeDutchServices(): FakeDutchServices {
     }
     return json(404, {})
   }
-  fake.restore = stubPluginNetwork({ resolve: async () => ['8.8.8.8'], send })
+  fake.restore = stubModuleNetwork({ resolve: async () => ['8.8.8.8'], send })
   return fake
 }

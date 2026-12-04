@@ -1,8 +1,8 @@
 import * as z from 'zod'
 
 /*
- * What the plugin's calls and routes speak: a Dutch postcode and house number in, an address out; a company's name or
- * KvK number in, a company with its address out. Shared with the plugins that call (`./shared`).
+ * What the module's calls and routes speak: a Dutch postcode and house number in, an address out; a company's name or
+ * KvK number in, a company with its address out. Shared with the modules that call (`./shared`).
  */
 
 /** A Dutch postcode as people type it (`1234 ab`) becomes `1234AB`; anything else stays as typed, for the schema to refuse. */

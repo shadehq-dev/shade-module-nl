@@ -1,14 +1,14 @@
-import { parseInput, type PluginRoute } from '@shadestack/plugin-sdk/server'
+import { parseInput, type ModuleRoute } from '@shadestack/module-sdk/server'
 import { AddressAnswer, AddressQuery, CompanyGetAnswer, CompanyGetInput, CompanySearchAnswer, CompanySearchInput, StatusAnswer } from '../shared/routes.ts'
 import { addressLookup, companyGet, companySearch, statusOf } from './service.ts'
 
 /**
- * The plugin's routes, served at `/api/v1/account/nl/*`. The address lookup and the status are public (PDOK costs
+ * The module's routes, served at `/api/v1/account/nl/*`. The address lookup and the status are public (PDOK costs
  * nobody anything), limited per IP. The company lookup costs the operator money at KvK: only for a signed-in account
  * (the site's checkout), `POST` so another site cannot trigger it with a link, limited per account (and, as for every
  * account route, per IP), and by the daily limit in the settings.
  */
-export const routes: PluginRoute[] = [
+export const routes: ModuleRoute[] = [
   {
     method: 'GET',
     path: '/status',

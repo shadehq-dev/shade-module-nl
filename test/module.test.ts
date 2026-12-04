@@ -1,14 +1,14 @@
 import { fileURLToPath } from 'node:url'
-import { checkPluginTexts, validatePlugin } from '@shadestack/plugin-sdk/testing'
+import { checkModuleTexts, validateModule } from '@shadestack/module-sdk/testing'
 import { describe, expect, it } from 'vitest'
-import nl from '../plugin.ts'
+import nl from '../module.ts'
 import { NL_CALLS } from '../shared/calls.ts'
 import { AddressQuery } from '../shared/routes.ts'
 import { normalisePostcode } from '../shared/nl.ts'
 
 describe('nl manifest', () => {
   it('passes the loader checks: only PDOK and KvK over https, the KvK key a secret, nothing required', () => {
-    expect(() => validatePlugin(nl)).not.toThrow()
+    expect(() => validateModule(nl)).not.toThrow()
     expect(nl.capabilities?.network).toEqual({ hosts: ['api.pdok.nl', 'api.kvk.nl'] })
     // The company lookup's routes are for signed-in accounts: the manifest declares the (optional) accounts capability.
     expect(nl.capabilities?.accounts).toEqual({ need: 'optional' })
@@ -29,7 +29,7 @@ describe('nl manifest', () => {
   })
 
   it('has its texts in English and Dutch', () => {
-    expect(checkPluginTexts(nl, fileURLToPath(new URL('..', import.meta.url)))).toEqual([])
+    expect(checkModuleTexts(nl, fileURLToPath(new URL('..', import.meta.url)))).toEqual([])
   })
 })
 

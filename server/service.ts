@@ -1,21 +1,21 @@
 import {
   conflict,
-  getPluginSettings,
+  getModuleSettings,
   messages,
-  pluginFetch,
-  pluginKv,
+  moduleFetch,
+  moduleKv,
   providerUrl,
   ShadeError,
   type ServiceContext
-} from '@shadestack/plugin-sdk/server'
+} from '@shadestack/module-sdk/server'
 import type { Address, Company, NlStatus } from '../shared/nl.ts'
 import type { NlSettingValues } from '../shared/settings.ts'
 import { createKvkClient, KVK_API, KvkRejected, type KvkClient } from './kvk.ts'
 import { lookupAddress, PDOK_API } from './pdok.ts'
 
 /*
- * The two services, each opt-in: off until an admin switches it on in the plugin's settings. Answers are cached in the
- * plugin's own kv (an address 24 hours, a company 1 hour, "nothing found" 5 minutes), so the same question reaches
+ * The two services, each opt-in: off until an admin switches it on in the module's settings. Answers are cached in the
+ * module's own kv (an address 24 hours, a company 1 hour, "nothing found" 5 minutes), so the same question reaches
  * PDOK or KvK once. KvK's queries cost the operator money: its daily limit counts only the queries that went out.
  * The texts of a refusal are the visitor's (`locales/<language>.json`), in the page's language.
  */
@@ -28,7 +28,7 @@ const SEARCH_RESULTS = 10
 
 type Settings = Partial<NlSettingValues>
 
-const settingsOf = (ctx: ServiceContext): Promise<Settings> => getPluginSettings<Settings>(ctx, 'nl')
+const settingsOf = (ctx: ServiceContext): Promise<Settings> => getModuleSettings<Settings>(ctx, 'nl')
 const keyOf = (settings: Settings): string | null => typeof settings.kvkApiKey === 'string' && settings.kvkApiKey.trim() ? settings.kvkApiKey.trim() : null
 
 export async function statusOf(ctx: ServiceContext): Promise<NlStatus> {
@@ -57,7 +57,7 @@ async function unavailable(ctx: ServiceContext, error: unknown, language?: strin
 interface Kept<T> { value: T | null }
 
 async function cached<T>(ctx: ServiceContext, key: string, ttlMs: number, load: () => Promise<T | null>): Promise<T | null> {
-  const kv = pluginKv(ctx)
+  const kv = moduleKv(ctx)
   const known = await kv.get(key) as Kept<T> | null
   if (known && typeof known === 'object' && 'value' in known) return known.value
   const value = await load()
@@ -71,7 +71,7 @@ export async function addressLookup(ctx: ServiceContext, postcode: string, house
   if (settings.pdokEnabled !== true) throw await disabled(ctx, 'address', language)
   return cached<Address>(ctx, `address:${postcode}:${houseNumber}`, ADDRESS_TTL_MS, async () => {
     try {
-      return await lookupAddress((url, init) => pluginFetch(ctx, url, init), postcode, houseNumber, providerUrl(ctx, 'pdok') ?? PDOK_API)
+      return await lookupAddress((url, init) => moduleFetch(ctx, url, init), postcode, houseNumber, providerUrl(ctx, 'pdok') ?? PDOK_API)
     } catch (error) {
       throw await unavailable(ctx, error, language)
     }
@@ -83,7 +83,7 @@ async function spend(ctx: ServiceContext, limit: number, language?: string | nul
   const day = new Date().toISOString().slice(0, 10)
   const count = ctx.counters
     ? (await ctx.counters.hit(`nl:kvk:${day}`, { limit, windowMs: DAY_MS })).count
-    : await pluginKv(ctx).increment(`spend:${day}`)
+    : await moduleKv(ctx).increment(`spend:${day}`)
   if (count > limit) throw await unavailable(ctx, null, language, 'limit')
 }
 
@@ -91,7 +91,7 @@ async function kvkFor(ctx: ServiceContext, language?: string | null): Promise<{ 
   const settings = await settingsOf(ctx)
   const apiKey = keyOf(settings)
   if (settings.kvkEnabled !== true || !apiKey) throw await disabled(ctx, 'company', language)
-  return { client: createKvkClient({ apiKey, fetch: (url, init) => pluginFetch(ctx, url, init), baseUrl: providerUrl(ctx, 'kvk') ?? KVK_API }), limit: settings.kvkDailyLimit ?? 200 }
+  return { client: createKvkClient({ apiKey, fetch: (url, init) => moduleFetch(ctx, url, init), baseUrl: providerUrl(ctx, 'kvk') ?? KVK_API }), limit: settings.kvkDailyLimit ?? 200 }
 }
 
 /** Runs one of KvK's queries after counting it; a refused key is a CONFLICT, anything else UNAVAILABLE. */

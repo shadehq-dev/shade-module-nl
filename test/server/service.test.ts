@@ -1,24 +1,24 @@
 import { fileURLToPath } from 'node:url'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { callPlugin, pluginKv, type ServiceContext, type ShadePlugin } from '@shadestack/plugin-sdk/server'
-import { grantCapability, testInstance, updatePluginSettings, type TestInstance } from '@shadestack/plugin-sdk/testing'
-import nl from '../../plugin.ts'
+import { callModule, moduleKv, type ServiceContext, type ShadeModule } from '@shadestack/module-sdk/server'
+import { grantCapability, testInstance, updateModuleSettings, type TestInstance } from '@shadestack/module-sdk/testing'
+import nl from '../../module.ts'
 import { NL_CALLS } from '../../shared/calls.ts'
 import { addressLookup, companyGet, companySearch, statusOf } from '../../server/service.ts'
 import { routes } from '../../server/routes.ts'
 import { fakeDutchServices, TEST_KVK_KEY, type FakeDutchServices } from '../../testing/index.ts'
 
-const pluginDirs = { nl: fileURLToPath(new URL('../..', import.meta.url)) }
+const moduleDirs = { nl: fileURLToPath(new URL('../..', import.meta.url)) }
 
-/** A plugin that requires this one, as commerce or forms would. */
-const shop: ShadePlugin = { name: 'shop', version: '1.0.0', description: 'Calls the lookups', requires: { nl: '^0.1.0' } }
+/** A module that requires this one, as commerce or forms would. */
+const shop: ShadeModule = { name: 'shop', version: '1.0.0', description: 'Calls the lookups', requires: { nl: '^0.1.0' } }
 
 describe('nl services', () => {
   let test: TestInstance
   let fake: FakeDutchServices
 
   beforeAll(async () => {
-    test = await testInstance([nl, shop], { pluginDirs })
+    test = await testInstance([nl, shop], { moduleDirs })
     await grantCapability(test.db, 'nl', 'network', { hosts: ['api.pdok.nl', 'api.kvk.nl'] })
     await grantCapability(test.db, 'nl', 'kv', {})
   }, 60_000)
@@ -34,9 +34,9 @@ describe('nl services', () => {
   afterEach(() => fake.restore())
 
   const as = (): ServiceContext => test.ctx(null, { plugin: 'nl' })
-  const settings = (values: Record<string, unknown>) => updatePluginSettings(test.ctx('admin'), 'nl', { values })
+  const settings = (values: Record<string, unknown>) => updateModuleSettings(test.ctx('admin'), 'nl', { values })
   const clearCache = async () => {
-    const kv = pluginKv(as())
+    const kv = moduleKv(as())
     for (const { key } of (await kv.list({ limit: 1000 })).keys) await kv.delete(key)
   }
   const route = (path: string) => routes.find(candidate => candidate.path === path)!
@@ -143,9 +143,9 @@ describe('nl services', () => {
   describe('calls from a plugin that requires it', () => {
     it('answers status, and the lookups once switched on', async () => {
       const caller = test.ctx(null, { plugin: 'shop' })
-      expect(await callPlugin(caller, 'nl', NL_CALLS, 'status', {})).toEqual({ address: false, company: false })
+      expect(await callModule(caller, 'nl', NL_CALLS, 'status', {})).toEqual({ address: false, company: false })
       await settings({ pdokEnabled: true })
-      expect(await callPlugin(caller, 'nl', NL_CALLS, 'addressLookup', { postcode: '1012 ab', houseNumber: '1' })).toMatchObject({ street: 'Voorbeeldstraat', town: 'Amsterdam' })
+      expect(await callModule(caller, 'nl', NL_CALLS, 'addressLookup', { postcode: '1012 ab', houseNumber: '1' })).toMatchObject({ street: 'Voorbeeldstraat', town: 'Amsterdam' })
     })
   })
 })
