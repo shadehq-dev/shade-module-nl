@@ -39,7 +39,7 @@ export default defineModule({
   // The Dutch address and company lookup blocks for the website editor, only while the website module is installed and on.
   contributes: { website: { starters: STARTERS } },
 
-  admin: {
-    locales: 'admin/locales'
+  dash: {
+    locales: 'dash/locales'
   }
 })
