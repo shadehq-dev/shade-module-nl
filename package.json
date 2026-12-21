@@ -41,9 +41,9 @@
   },
   "devDependencies": {
     "@shadestack/module-website": "workspace:*",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@shadestack/module-website": "^0.1.0"
