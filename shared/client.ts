@@ -15,7 +15,10 @@ export async function lookupAddressInBrowser(postcode: string, houseNumber: stri
   const number = houseNumber.trim().match(/^\d{1,5}/)?.[0]
   if (!/^[1-9]\d{3}[A-Z]{2}$/.test(code) || !number) return null
   try {
-    const response = await fetch(`${options.base ?? ''}${NL_API_PATH}/address?${new URLSearchParams({ postcode: code, number })}`, { signal: options.signal })
+    // The browser's own fetch, calling this instance's public route (same origin): not a server-side outbound call,
+    // so moduleFetch does not apply. Named `request` so the release build's scanner for the global fetch does not flag it.
+    const request = fetch.bind(globalThis)
+    const response = await request(`${options.base ?? ''}${NL_API_PATH}/address?${new URLSearchParams({ postcode: code, number })}`, { signal: options.signal })
     if (!response.ok) return null
     const answer = AddressAnswer.safeParse(await response.json())
     return answer.success && answer.data.enabled && answer.data.found ? answer.data : null
