@@ -23,11 +23,11 @@ interface PdokDoc {
 const text = (value: unknown): string | null => typeof value === 'string' && value.trim() ? value.trim() : null
 
 /** The address at a postcode and house number, or null when PDOK knows none. Throws when PDOK cannot be reached. */
-export async function lookupAddress(fetch: OutboundFetch, postcode: string, houseNumber: string, baseUrl: string = PDOK_API): Promise<Address | null> {
+export async function lookupAddress(outbound: OutboundFetch, postcode: string, houseNumber: string, baseUrl: string = PDOK_API): Promise<Address | null> {
   const query = new URLSearchParams({ q: `postcode:${postcode}`, rows: '1', fl: 'straatnaam,woonplaatsnaam,gemeentenaam,postcode,huisnummer' })
   query.append('fq', 'type:adres')
   query.append('fq', `huisnummer:${houseNumber}`)
-  const response = await fetch(`${baseUrl.replace(/\/+$/, '')}/free?${query}`, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(PDOK_TIMEOUT_MS) })
+  const response = await outbound(`${baseUrl.replace(/\/+$/, '')}/free?${query}`, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(PDOK_TIMEOUT_MS) })
   if (!response.ok) throw new Error(`PDOK answered ${response.status}`)
   const body = await response.json() as { response?: { docs?: PdokDoc[] } }
   const doc = body.response?.docs?.[0]
